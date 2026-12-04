@@ -11,6 +11,11 @@ public class ReservaHotelService {
     }
 
     public String registrarHabitacion(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        if (numeroHabitacion == null || numeroHabitacion.trim().isEmpty()
+                || nombreCliente == null || nombreCliente.trim().isEmpty()
+                || fechaReserva == null) {
+            return "Debe ingresar los datos requeridos";
+        }
         return "";
     }
 }
