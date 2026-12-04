@@ -34,4 +34,11 @@ class ReservaHotelServiceTest {
         assertEquals("Ingrese una habitación valida", resultado);
         verifyNoInteractions(reservaRepository);
     }
+    @Test
+    void test3_nombreClienteInvalidoDebeRetornarError() {
+        String resultado = service.registrarHabitacion("101", "Ana", LocalDate.now().plusDays(1));
+
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
 }
